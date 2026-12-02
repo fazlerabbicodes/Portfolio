@@ -2303,3 +2303,111 @@ h2 {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Calm motion and stronger reading rhythm */
+:root {
+  --primary: #167b68;
+  --primary-hover: #116655;
+  --primary-light: #e8f4f0;
+  --accent: #167b68;
+  --accent-gradient: linear-gradient(135deg, #167b68, #246b91);
+  --shadow-glow: 0 12px 38px rgba(22, 123, 104, 0.12);
+}
+
+[data-theme="dark"] {
+  --primary: #64c9aa;
+  --primary-hover: #8ad9c0;
+  --primary-light: #17352e;
+  --accent: #64c9aa;
+  --accent-gradient: linear-gradient(135deg, #238a70, #347ca0);
+  --shadow-glow: 0 12px 38px rgba(43, 169, 133, 0.16);
+}
+
+.container,
+.nav-container {
+  max-width: 1120px;
+}
+
+.container {
+  gap: 24px;
+  padding-top: 42px;
+}
+
+.content-wrapper {
+  gap: 24px;
+}
+
+.hero-card {
+  min-height: 430px;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at 92% 8%, rgba(22, 123, 104, 0.12), transparent 36%),
+    radial-gradient(ellipse at 6% 100%, rgba(36, 107, 145, 0.06), transparent 34%),
+    var(--bg-card);
+}
+
+.hero-card::after {
+  content: "FR / PORTFOLIO";
+  position: absolute;
+  right: clamp(24px, 5vw, 58px);
+  top: 28px;
+  color: var(--text-muted);
+  font: 600 0.68rem 'JetBrains Mono', monospace;
+  letter-spacing: 0.12em;
+  opacity: 0.72;
+}
+
+.hero-name,
+h2,
+.project-title {
+  text-wrap: balance;
+}
+
+.project-desc,
+.about-text,
+.timeline-desc,
+.contact-info-card > div > p {
+  max-width: 68ch;
+}
+
+.project-card {
+  transition: transform 240ms ease, box-shadow 240ms ease, border-color 240ms ease;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+}
+
+.reveal-ready {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 650ms ease, transform 650ms cubic-bezier(.2,.7,.2,1);
+}
+
+.reveal-ready.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  .container { padding-top: 24px; gap: 18px; }
+  .content-wrapper { gap: 18px; }
+  .hero-card { min-height: 0; }
+  .hero-card::after { top: 18px; right: 20px; font-size: 0.58rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-ready,
+  .reveal-ready.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.brand-accent {
+  background: none;
+  color: var(--primary);
+  animation: none;
+  -webkit-text-fill-color: currentColor;
+  cursor: inherit;
+}

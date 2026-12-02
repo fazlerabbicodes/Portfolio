@@ -20,8 +20,24 @@ document.addEventListener('DOMContentLoaded', () => {
   initCopyEmail();
   initContactForm();
   initBackToTop();
-  initBrandColorInteraction();
+  initScrollReveals();
 });
+
+function initScrollReveals() {
+  const revealItems = document.querySelectorAll('.metrics-grid, .content-wrapper > .card');
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  revealItems.forEach((item) => item.classList.add('reveal-ready'));
+  const observer = new IntersectionObserver((entries, activeObserver) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      activeObserver.unobserve(entry.target);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
+
+  revealItems.forEach((item) => observer.observe(item));
+}
 
 /* ==========================================================================
    1. Theme Management (Dark / Light Mode)
@@ -89,12 +105,15 @@ function initTypingEffect() {
   const typingElement = document.getElementById('typing-text');
   if (!typingElement) return;
 
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    typingElement.textContent = 'Computer Science student · aspiring developer';
+    return;
+  }
+
   const phrases = [
-    'CSE Student @ East West University',
-    'Passionate about Artificial Intelligence (AI)',
-    'Current Focus: JS, Web Apps, Node.js & AI',
-    'Learned CSS & Building Modern Web Apps',
-    'C, C++ and Java Programmer'
+    'Computer Science student at East West University',
+    'Building with JavaScript and the web',
+    'Exploring Node.js and artificial intelligence'
   ];
 
   let phraseIndex = 0;
@@ -338,38 +357,5 @@ function initBackToTop() {
       top: 0,
       behavior: 'smooth'
     });
-  });
-}
-
-/* ==========================================================================
-   9. Brand Accent Color Interaction
-   ========================================================================== */
-function initBrandColorInteraction() {
-  const brandCodes = document.getElementById('brand-codes');
-  if (!brandCodes) return;
-
-  const colorPalettes = [
-    'linear-gradient(135deg, #2563eb, #7c3aed, #ec4899, #f97316, #10b981, #06b6d4, #2563eb)',
-    'linear-gradient(135deg, #00f5ff, #7928ca, #ff0080, #00f5ff)',
-    'linear-gradient(135deg, #10b981, #06b6d4, #3b82f6, #10b981)',
-    'linear-gradient(135deg, #f59e0b, #ef4444, #ec4899, #f59e0b)',
-    'linear-gradient(135deg, #8b5cf6, #d946ef, #3b82f6, #8b5cf6)'
-  ];
-
-  let currentPaletteIndex = 0;
-
-  brandCodes.addEventListener('click', (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-
-    currentPaletteIndex = (currentPaletteIndex + 1) % colorPalettes.length;
-    brandCodes.style.backgroundImage = colorPalettes[currentPaletteIndex];
-    brandCodes.style.webkitBackgroundClip = 'text';
-    brandCodes.style.webkitTextFillColor = 'transparent';
-
-    brandCodes.style.transform = 'scale(1.2) rotate(4deg)';
-    setTimeout(() => {
-      brandCodes.style.transform = '';
-    }, 250);
   });
 }
